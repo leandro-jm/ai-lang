@@ -1,0 +1,12 @@
+{
+  "name":"ailang-token-bench",
+  "version":"0.4.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=22"},
+  "dependencies":{
+    "gpt-tokenizer":"4.1.2",
+    "llama3-tokenizer-js":"1.2.0",
+    "@lenml/tokenizer-qwen3":"3.7.2"
+  }
+}

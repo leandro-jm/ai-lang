@@ -1,0 +1,8 @@
+{
+  "list": "SELECT id,title,site,priority,owner,description,status,created_at,updated_at,version FROM tickets WHERE archived=0 ORDER BY updated_at DESC,id DESC",
+  "get": "SELECT id,title,site,priority,owner,description,status,created_at,updated_at,version FROM tickets WHERE archived=0 AND id=?",
+  "history": "SELECT action,actor,at,version,status,owner,priority,title,site,description FROM events WHERE ticket_id=? ORDER BY version DESC",
+  "insert": "INSERT INTO tickets(title,site,priority,owner,description,created_at,updated_at,actor) VALUES(?,?,?,?,?,?,?,?)",
+  "update": "UPDATE tickets SET title=?,site=?,priority=?,owner=?,description=?,status=?,updated_at=?,actor=?,version=version+1 WHERE archived=0 AND id=? AND version=?",
+  "archive": "UPDATE tickets SET archived=1,version=version+1,updated_at=?,actor=? WHERE archived=0 AND id=? AND version=?"
+}

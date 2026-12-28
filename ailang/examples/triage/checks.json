@@ -1,0 +1,8 @@
+[
+ {"input":{"items":[{"id":1,"site":"A","minutes":1,"critical":true,"closed":false}]},"expected":[{"id":1,"site":"A","minutes":1,"level":"Urgent"}]},
+ {"input":{"items":[{"id":1,"site":"B","minutes":85,"critical":false,"closed":false}]},"expected":[{"id":1,"site":"B","minutes":85,"level":"Urgent"}]},
+ {"input":{"items":[{"id":1,"site":"C","minutes":29,"critical":false,"closed":false}]},"expected":[{"id":1,"site":"C","minutes":29,"level":"Routine"}]},
+ {"input":{"items":[{"id":1,"site":"D","minutes":12,"critical":true,"closed":true}]},"expected":[]},
+ {"input":{"items":[]},"expected":[]},
+ {"input":{"items":[{"id":2,"site":"E","minutes":30,"critical":false,"closed":false}]},"expected":[{"id":2,"site":"E","minutes":30,"level":"Urgent"}]}
+]

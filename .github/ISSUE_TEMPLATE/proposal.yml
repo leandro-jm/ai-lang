@@ -1,0 +1,23 @@
+name: Language or feature proposal
+description: Suggest a change to the language, tooling, application or documentation.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Include a concrete program, workflow or documentation gap.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed behavior
+      description: Show an input and its expected result, or a before-and-after example.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and trade-offs
+      description: Consider language compatibility, error handling, token counts and tests where relevant.

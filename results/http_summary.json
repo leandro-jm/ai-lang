@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "started_utc": "2026-12-28T15:15:51+00:00",
+    "os": "Linux",
+    "release": "6.18.64",
+    "machine": "x86_64",
+    "logical_cpus": 9,
+    "python": "3.12.16",
+    "sqlite_python": "3.55.0",
+    "node": "v24.24.0",
+    "sqlite_node": "3.54.1",
+    "go": "go1.25.5",
+    "sqlite_ailang": "3.46.1",
+    "rounds": 12,
+    "samples_per_operation_per_round": 80,
+    "warmup_per_operation": 15,
+    "seed": 4104,
+    "server_order": [
+      [
+        "ail",
+        "ts",
+        "py"
+      ],
+      [
+        "ts",
+        "ail",
+        "py"
+      ],
+      [
+        "py",
+        "ail",
+        "ts"
+      ],
+      [
+        "py",
+        "ts",
+        "ail"
+      ],
+      [
+        "ail",
+        "py",
+        "ts"
+      ],
+      [
+        "ts",
+        "py",
+        "ail"
+      ],
+      [
+        "py",
+        "ts",
+        "ail"
+      ],
+      [
+        "ail",
+        "ts",
+        "py"
+      ],
+      [
+        "py",
+        "ail",
+        "ts"
+      ],
+      [
+        "ail",
+        "py",
+        "ts"
+      ],
+      [
+        "ts",
+        "ail",
+        "py"
+      ],
+      [
+        "ts",
+        "py",
+        "ail"
+      ]
+    ],
+    "transport": "HTTP/1.1 on 127.0.0.1, one persistent connection, one request at a time",
+    "timing": "perf_counter_ns from the start of HTTPConnection.request through completion of response.read",
+    "excludes": "startup, login, database setup, warm-up, client-side encoding and validation",
+    "sqlite": "one temporary file per process, WAL mode, synchronous=FULL set by each server",
+    "load": "8 seed tickets plus 92 new tickets. The write warm-up uses extra tickets that are then archived.",
+    "sequence": "Alternating list and detail GETs (100 tickets and 3 events), followed by POST and PUT pairs (version 1→2)",
+    "validation": "Check each status and JSON response, compare body sizes across runs and verify commits and events after shutdown.",
+    "percentiles": "p50 is the median. p95 uses rank ceil(0.95 × n). The summary includes all samples.",
+    "sizes": "UTF-8 bytes in HTTP bodies, excluding headers"
+  },
+  "results": {
+    "ail": {
+      "list": {
+        "n": 960,
+        "p50_ms": 0.847901,
+        "p95_ms": 1.55484,
+        "mean_ms": 0.9785768,
+        "min_ms": 0.667398,
+        "max_ms": 6.357019,
+        "request_bytes_min": 0,
+        "request_bytes_max": 0,
+        "response_bytes_min": 28817,
+        "response_bytes_max": 28817
+      },
+      "detail": {
+        "n": 960,
+        "p50_ms": 0.234755,
+        "p95_ms": 0.382168,
+        "mean_ms": 0.2814394,
+        "min_ms": 0.140171,
+        "max_ms": 8.572149,
+        "request_bytes_min": 0,
+        "request_bytes_max": 0,
+        "response_bytes_min": 1123,
+        "response_bytes_max": 1123
+      },
+      "create": {
+        "n": 960,
+        "p50_ms": 0.8498015,
+        "p95_ms": 2.277431,
+        "mean_ms": 1.0502955,
+        "min_ms": 0.354416,
+        "max_ms": 10.85303,
+        "request_bytes_min": 191,
+        "request_bytes_max": 191,
+        "response_bytes_min": 302,
+        "response_bytes_max": 302
+      },
+      "update": {
+        "n": 960,
+        "p50_ms": 0.771479,
+        "p95_ms": 2.408728,
+        "mean_ms": 1.0940264,
+        "min_ms": 0.371311,
+        "max_ms": 45.029425,
+        "request_bytes_min": 221,
+        "request_bytes_max": 221,
+        "response_bytes_min": 304,
+        "response_bytes_max": 304
+      }
+    },
+    "py": {
+      "list": {
+        "n": 960,
+        "p50_ms": 0.4219425,
+        "p95_ms": 0.625925,
+        "mean_ms": 0.4645527,
+        "min_ms": 0.370069,
+        "max_ms": 2.895353,
+        "request_bytes_min": 0,
+        "request_bytes_max": 0,
+        "response_bytes_min": 28817,
+        "response_bytes_max": 28817
+      },
+      "detail": {
+        "n": 960,
+        "p50_ms": 0.139215,
+        "p95_ms": 0.265421,
+        "mean_ms": 0.1723434,
+        "min_ms": 0.100452,
+        "max_ms": 2.216499,
+        "request_bytes_min": 0,
+        "request_bytes_max": 0,
+        "response_bytes_min": 1123,
+        "response_bytes_max": 1123
+      },
+      "create": {
+        "n": 960,
+        "p50_ms": 0.8204065,
+        "p95_ms": 2.495529,
+        "mean_ms": 0.9598284,
+        "min_ms": 0.282277,
+        "max_ms": 7.291188,
+        "request_bytes_min": 191,
+        "request_bytes_max": 191,
+        "response_bytes_min": 302,
+        "response_bytes_max": 302
+      },
+      "update": {
+        "n": 960,
+        "p50_ms": 0.8131385,
+        "p95_ms": 2.044738,
+        "mean_ms": 0.9300141,
+        "min_ms": 0.276668,
+        "max_ms": 4.764115,
+        "request_bytes_min": 221,
+        "request_bytes_max": 221,
+        "response_bytes_min": 304,
+        "response_bytes_max": 304
+      }
+    },
+    "ts": {
+      "list": {
+        "n": 960,
+        "p50_ms": 0.451552,
+        "p95_ms": 0.788567,
+        "mean_ms": 0.5665425,
+        "min_ms": 0.354265,
+        "max_ms": 34.522482,
+        "request_bytes_min": 0,
+        "request_bytes_max": 0,
+        "response_bytes_min": 28817,
+        "response_bytes_max": 28817
+      },
+      "detail": {
+        "n": 960,
+        "p50_ms": 0.21861,
+        "p95_ms": 0.415608,
+        "mean_ms": 0.2811337,
+        "min_ms": 0.142705,
+        "max_ms": 4.892829,
+        "request_bytes_min": 0,
+        "request_bytes_max": 0,
+        "response_bytes_min": 1123,
+        "response_bytes_max": 1123
+      },
+      "create": {
+        "n": 960,
+        "p50_ms": 0.813959,
+        "p95_ms": 1.779148,
+        "mean_ms": 0.9009292,
+        "min_ms": 0.322898,
+        "max_ms": 5.671877,
+        "request_bytes_min": 191,
+        "request_bytes_max": 191,
+        "response_bytes_min": 302,
+        "response_bytes_max": 302
+      },
+      "update": {
+        "n": 960,
+        "p50_ms": 0.7941195,
+        "p95_ms": 1.921454,
+        "mean_ms": 0.9202132,
+        "min_ms": 0.326013,
+        "max_ms": 4.734113,
+        "request_bytes_min": 221,
+        "request_bytes_max": 221,
+        "response_bytes_min": 304,
+        "response_bytes_max": 304
+      }
+    }
+  }
+}

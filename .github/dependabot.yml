@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /bench
+      - /demo
+      - /tests/browser
+      - /typescript
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 4
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: gomod
+    directory: /ailang
+    schedule:
+      interval: monthly

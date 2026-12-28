@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d38">
+  <title>OnCall · Maintenance tickets</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 36 36">
+      <path fill="#87e7be" d="M1 11 18 2l17 9v8L18 10 1 19zM1 23l7-4v11l-7-4zM12 17l6-3 6 3v14l-6 3-6-3z"/>
+      <path fill="#ffc46b" d="M28 19l7 4v3l-7 4z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5q7-2 13 7l-3 4M6 7l-4 5q6 10 15 6M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="i-admin" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8.5 12l2.5 2.5 5-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 6 0 0 1 15 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6m0-8h11m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-doing" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9m5 1 1 .7m2.2 2.5.4 1.3M12 8v4l3 2"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-urgent" viewBox="0 0 24 24"><path d="m10.5 4-8 14a1.6 1.6 0 0 0 1.4 2.5h16.2a1.6 1.6 0 0 0 1.4-2.5l-8-14a1.7 1.7 0 0 0-3 0ZM12 10v4m0 3h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1ZM14 5l5 5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 4h18v5H3zM5 9v11h14V9m-9 5h4"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><path d="M3 14 6 5h12l3 9v5H3zm0 0h6l1 2h4l1-2h6"/></symbol>
+    <symbol id="i-high" viewBox="0 0 24 24"><path d="m5 13 7-7 7 7M5 19l7-7 7 7"/></symbol>
+    <symbol id="i-normal" viewBox="0 0 24 24"><path d="M5 10h14M5 15h14"/></symbol>
+  </svg>
+
+  <main id="access">
+    <section class="welcome" aria-label="OnCall">
+      <div class="brand"><svg aria-hidden="true"><use href="#i-logo"/></svg>OnCall</div>
+      <svg class="workshop" viewBox="0 0 560 408" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="68" height="34" patternUnits="userSpaceOnUse">
+            <path d="M0 0 68 34M68 0 0 34" stroke="#77deb3" opacity=".17" stroke-width=".8"/>
+            <circle cx="34" cy="17" r="1.5" fill="#a6ebd0" opacity=".4"/>
+          </pattern>
+          <g id="bollard" stroke="#123b38" stroke-width="1.5">
+            <path d="m-7 0 7 4 7-4-7-4z" fill="#3a887a"/>
+            <rect x="-3" y="-23" width="6" height="24" rx="3" fill="#ffc36a"/>
+            <path d="M-3-15h6M-3-10h6" stroke-width="3"/>
+          </g>
+          <g id="pane">
+            <path fill="#0d3e39" d="M0 0h26v39H0z"/>
+            <path d="M0 13h26M0 26h26M13 0v39" stroke="#5bab98" stroke-width="2"/>
+          </g>
+        </defs>
+        <path d="M0 0h560v408H0z" fill="url(#grid)"/>
+        <g stroke="#92dfbe" stroke-width="1.5" stroke-linejoin="round">
+          <path d="m25 242 241-121 258 129-241 121z" fill="#164e48"/>
+          <path d="m59 244 206-103 222 111-206 103z" fill="#103d38" stroke="none"/>
+          <path d="m25 242 258 129 241-121v10L283 381 25 252z" fill="#1a564b"/>
+          <path d="m283 371 241-121v10L283 381z" fill="#0a332e"/>
+          <path d="m48 244 212 106m45-1 197-99" stroke="#f6c46f" stroke-width="3" stroke-dasharray="16 10"/>
+          <g transform="matrix(1 .5 0 1 100 133)">
+            <path fill="#459d86" d="M0 0h186v105H0Z"/>
+            <path fill="#287163" d="M0 92h186v13H0Z"/>
+            <path fill="#123d38" d="M18 29h87v76H18z"/>
+            <path d="M24 30h75v57H24z" fill="#77c8a8"/>
+            <path d="M25 39h73M25 47h73M25 55h73M25 63h73M25 71h73M25 79h73" stroke="#247161"/>
+            <path d="M13 23h97v7H13z" fill="#ffc46b" stroke="#123d38"/>
+            <path d="M125 47h38v58h-38z" fill="#134a40"/>
+            <path d="M131 54h26v24h-26z" fill="#ffe3a7"/>
+            <path d="M151 88h6"/>
+          </g>
+          <g transform="matrix(1 -.5 0 1 286 226)">
+            <path fill="#246f61" d="M0 0h174v105H0Z"/>
+            <path fill="#0c3b37" d="M0 92h174v13H0Z"/>
+            <use href="#pane" x="16" y="25"/><use href="#pane" x="55" y="25"/>
+            <use href="#pane" x="94" y="25"/><use href="#pane" x="133" y="25"/>
+            <path d="M145 26v11h13V26zM56 52v11h11V52z" fill="#ffca76" stroke="none"/>
+            <path d="M14 69h148" stroke-width="4"/>
+          </g>
+          <path d="M92 124 286 221 468 130v13l-182 91-194-97z" fill="#1c5d51"/>
+          <path d="M92 124 274 33 468 130 286 221z" fill="#a1e3bc"/>
+          <path d="m110 124 164-82 176 88-164 82z" fill="#438e7b" stroke="#135348"/>
+          <path d="m112 125 162-81 174 87" fill="none" stroke="#1f6457" stroke-width="5"/>
+          <path d="m175 141 46-23 76 38 65-33m-64 33v31" fill="none" stroke="#c7f2d0" stroke-width="4"/>
+          <path d="m174 85 89 44v34l-89-44z" fill="#63b295"/>
+          <path d="m263 129 60-30v34l-60 30z" fill="#246456"/>
+          <path d="m174 85 60-30 89 44-60 30z" fill="#cdf3cf"/>
+          <path d="m183 98 70 35m-70-28 70 35m-70-28 70 35" stroke="#0d453c" stroke-width="3"/>
+          <g transform="matrix(1 .5 -1 .5 248 92)" stroke="#174c42" fill="#73bca2">
+            <circle cx="-21" r="17"/><circle cx="21" r="17"/>
+            <path d="M-38 0h76M-21-17v34m42-34v34m-54-5 24-24m-24 0 24 24m18 0 24-24m-24 0 24 24"/>
+          </g>
+          <use href="#bollard" x="96" y="256"/><use href="#bollard" x="194" y="305"/>
+          <use href="#bollard" x="303" y="335"/><use href="#bollard" x="451" y="261"/>
+        </g>
+        <ellipse cx="376" cy="132" rx="21" ry="10" fill="#ffd98d" opacity=".5"/>
+        <path d="M376 128v-26" stroke="#ffcf7c" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M412 55q0 21-36 56-36-35-36-56a36 36 0 0 1 72 0" fill="#ffc46b" stroke="#123d38" stroke-width="3"/>
+        <circle cx="376" cy="55" r="15" fill="#123d38"/>
+      </svg>
+      <div class="intro">
+        <h1>Maintenance tickets</h1>
+        <p>Track your team’s repairs from the first report to completion.</p>
+      </div>
+    </section>
+    <section class="sign-in">
+      <div class="credentials">
+        <h2>Sign in to OnCall</h2>
+        <form id="login">
+          <label for="user">Username</label>
+          <input name="user" id="user" autocomplete="username" spellcheck="false" autocapitalize="none" required>
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input name="password" id="password" autocomplete="current-password" type="password" required>
+            <button type="button" id="reveal" class="icon-button" aria-label="Show password"><svg aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+          <p id="login-error" class="error" role="alert" hidden></p>
+          <button class="primary login-button">Sign in <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <h3 class="divider">Demo accounts</h3>
+        <div class="demo">
+          <button id="demo-admin"><svg aria-hidden="true"><use href="#i-admin"/></svg>Administrator<small>Create, edit, and archive</small></button>
+          <button id="demo-viewer"><svg aria-hidden="true"><use href="#i-eye"/></svg>Viewer<small>Read only</small></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="desk" hidden>
+    <header class="top">
+      <div class="wrap bar">
+        <div class="brand"><svg aria-hidden="true"><use href="#i-logo"/></svg><span id="brand">OnCall</span></div>
+        <span id="role"></span>
+        <button id="logout" class="plain"><svg aria-hidden="true"><use href="#i-logout"/></svg>Sign out</button>
+      </div>
+    </header>
+    <main class="wrap queue">
+      <div class="heading">
+        <h1>Tickets</h1>
+        <button id="refresh" class="icon-button" title="Refresh list" aria-label="Refresh list"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+        <button id="new-ticket" class="primary" hidden><svg aria-hidden="true"><use href="#i-plus"/></svg>New ticket</button>
+      </div>
+      <div id="load-error" class="error" role="alert" hidden></div>
+      <section id="stats" aria-label="Filter by status or urgency"></section>
+      <section class="panel" aria-label="Ticket list">
+        <div class="tools">
+          <div class="search">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="search" aria-label="Search tickets" placeholder="Search by number, title, site, or assignee">
+          </div>
+          <select id="priority-filter" aria-label="Filter by priority"></select>
+          <select id="sort" aria-label="Sort tickets">
+            <option value="recent">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="urgent">Urgent first</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </div>
+        <div id="filters" hidden>
+          <span id="selection"></span>
+          <button id="clear" class="plain"><svg aria-hidden="true"><use href="#i-close"/></svg>Clear filters</button>
+        </div>
+        <div id="labels" class="row" aria-hidden="true"></div>
+        <div id="tickets"></div>
+        <div class="table-foot">
+          <span id="count" role="status"></span>
+          <span id="sync"></span>
+        </div>
+      </section>
+      <footer><span>OnCall · AILang 0.4</span><span id="rule"></span></footer>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button id="close" class="icon-button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div id="dialog-error" class="error" role="alert" hidden></div>
+      <div id="content"></div>
+    </div>
+    <div id="actions"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Enable JavaScript to use OnCall.</noscript>
+</body>
+</html>

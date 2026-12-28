@@ -1,0 +1,25 @@
+main(d)={ui:screen(),routes:routes()}
+screen()={name:"OnCall",urgentMinutes:60,fields:fields(),statuses:statuses(),priorities:priorities()}
+fields()=[{key:"title",label:"Title",max:100,required:true},{key:"site",label:"Site",max:80,required:true},{key:"owner",label:"Assignee",max:60,required:false},{key:"description",label:"Description",max:1000,required:false}]
+statuses()=[{value:"open",label:"Open"},{value:"doing",label:"In progress"},{value:"done",label:"Done"}]
+priorities()=[{value:"normal",label:"Normal"},{value:"high",label:"High"}]
+routes()=[["POST","/api/login","@login"],["POST","/api/logout","@logout"],["GET","/api/config","config"],["GET","/api/tickets","queue"],["GET","/api/tickets/:id","detail"],["POST","/api/tickets","create"],["PUT","/api/tickets/:id","edit"],["DELETE","/api/tickets/:id","archive"]]
+config(d)=[200,d.ui]
+err(n,s)=[n,{error:s}]
+invalid()=err(400,"invalid")
+missing()=err(404,"not_found")
+urgent(t,d)=t.status!="done"&&(t.priority=="high"||d.now-t.created_at>=60*d.ui.urgentMinutes)
+show(t,d)=merge(t,{urgent:urgent(t,d)})
+queue(d)=[200,{items:map(query("list",[]),t,show(t,d))}]
+detail(d)=read(d,query("get",[d.id]))
+read(d,r)=if(len(r)==0,missing(),[200,{ticket:show(r[0],d),history:query("history",[d.id])}])
+form(d)=merge(fold(d.ui.fields,a,{},f,put(a,f.key,[if(f.required,1,0),f.max])),{priority:map(d.ui.priorities,p,p.value)})
+saved(d,id,n)=[n,{ticket:show(query("get",[id])[0],d)}]
+insert(d,b)=saved(d,exec("insert",[b.title,b.site,b.priority,b.owner,b.description,d.now,d.now,d.user]),201)
+create(d)=if(d.user!="admin",err(403,"forbidden"),if(fits(d.body,form(d)),insert(d,d.body),invalid()))
+edit(d)=change(d,merge(form(d),{status:map(d.ui.statuses,s,s.value),version:"id"}),false)
+archive(d)=change(d,{version:"id"},true)
+change(d,s,a)=if(d.user!="admin",err(403,"forbidden"),if(fits(d.body,s),if(a,remove(d,d.body),update(d,d.body)),invalid()))
+stale(d)=if(len(query("get",[d.id]))==0,missing(),err(409,"conflict"))
+remove(d,b)=if(exec("archive",[d.now,d.user,d.id,b.version])==1,[200,{ok:true}],stale(d))
+update(d,b)=if(exec("update",[b.title,b.site,b.priority,b.owner,b.description,b.status,d.now,d.user,d.id,b.version])==1,saved(d,d.id,200),stale(d))

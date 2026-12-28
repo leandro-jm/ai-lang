@@ -1,0 +1,1 @@
+urgent(x)=x.minutes>=30

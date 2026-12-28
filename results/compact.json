@@ -1,0 +1,165 @@
+{
+  "method": {
+    "scope": "Sum the token counts for individual UTF-8 application files, including each final newline.",
+    "ail": "Use the original file, which is already compact.",
+    "py": "Use tokenize with one space per indentation level and no blank lines. Verify identical syntax trees with ast.dump.",
+    "ts": "Use TypeScript compiler tokens with minimal separators. Preserve the syntax tree, types and literals.",
+    "config": "Compact UTF-8 JSON without reordering keys. Verify that it parses to the same value.",
+    "verification": "Run the HTTP tests in a temporary copy with compacted sources and no node_modules.",
+    "limits": "Adjust spaces and line breaks while preserving names and literals. No tokenizer-specific optimization."
+  },
+  "groups": {
+    "ail": [
+      "ailang/oncall.ail"
+    ],
+    "py": [
+      "python/app.py",
+      "web/config.json"
+    ],
+    "ts": [
+      "typescript/app.ts",
+      "web/config.json"
+    ]
+  },
+  "tests": {
+    "ail": {
+      "passed": 15,
+      "total": 15,
+      "cases": {
+        "test_archive": "ok",
+        "test_authentication": "ok",
+        "test_body_limit_and_json": "ok",
+        "test_concurrent_writers": "ok",
+        "test_demo_urgency": "ok",
+        "test_invalid_fields": "ok",
+        "test_lifecycle_history": "ok",
+        "test_login_fields": "ok",
+        "test_not_found": "ok",
+        "test_restart": "ok",
+        "test_static_assets": "ok",
+        "test_transaction_rollback": "ok",
+        "test_unicode_limits_and_trim": "ok",
+        "test_versions": "ok",
+        "test_viewer": "ok"
+      }
+    },
+    "py": {
+      "passed": 15,
+      "total": 15,
+      "cases": {
+        "test_archive": "ok",
+        "test_authentication": "ok",
+        "test_body_limit_and_json": "ok",
+        "test_concurrent_writers": "ok",
+        "test_demo_urgency": "ok",
+        "test_invalid_fields": "ok",
+        "test_lifecycle_history": "ok",
+        "test_login_fields": "ok",
+        "test_not_found": "ok",
+        "test_restart": "ok",
+        "test_static_assets": "ok",
+        "test_transaction_rollback": "ok",
+        "test_unicode_limits_and_trim": "ok",
+        "test_versions": "ok",
+        "test_viewer": "ok"
+      }
+    },
+    "ts": {
+      "passed": 15,
+      "total": 15,
+      "cases": {
+        "test_archive": "ok",
+        "test_authentication": "ok",
+        "test_body_limit_and_json": "ok",
+        "test_concurrent_writers": "ok",
+        "test_demo_urgency": "ok",
+        "test_invalid_fields": "ok",
+        "test_lifecycle_history": "ok",
+        "test_login_fields": "ok",
+        "test_not_found": "ok",
+        "test_restart": "ok",
+        "test_static_assets": "ok",
+        "test_transaction_rollback": "ok",
+        "test_unicode_limits_and_trim": "ok",
+        "test_versions": "ok",
+        "test_viewer": "ok"
+      }
+    }
+  },
+  "sha256": {
+    "ailang/oncall.ail": "5d003010a7031e62315f7621f3668d99aae997670f86e82aa1de31dec792c493",
+    "python/app.py": "3b88e2c98713e3955992e6cba2a7535af6c0347e7d4e7a5328244fbb12e67963",
+    "typescript/app.ts": "76a882c7a223291cdfc5743cafad5b2ac76901258a30bc5f8b80ebec137611c3",
+    "web/config.json": "e02149b6cb66e1bd08fb0d848eb7bada64b7f64c93635afc192fcbcf5876edac"
+  },
+  "original": {
+    "o200k_base": {
+      "ail": 705,
+      "py": 1162,
+      "ts": 1228
+    },
+    "cl100k_base": {
+      "ail": 695,
+      "py": 1160,
+      "ts": 1224
+    },
+    "llama3": {
+      "ail": 695,
+      "py": 1160,
+      "ts": 1224
+    },
+    "qwen3": {
+      "ail": 725,
+      "py": 1226,
+      "ts": 1266
+    }
+  },
+  "tokens": {
+    "o200k_base": {
+      "ail": 705,
+      "py": 1012,
+      "ts": 992
+    },
+    "cl100k_base": {
+      "ail": 695,
+      "py": 998,
+      "ts": 978
+    },
+    "llama3": {
+      "ail": 695,
+      "py": 998,
+      "ts": 978
+    },
+    "qwen3": {
+      "ail": 725,
+      "py": 1064,
+      "ts": 1020
+    }
+  },
+  "by_file": {
+    "o200k_base": {
+      "ailang/oncall.ail": 705,
+      "python/app.py": 881,
+      "typescript/app.ts": 861,
+      "web/config.json": 131
+    },
+    "cl100k_base": {
+      "ailang/oncall.ail": 695,
+      "python/app.py": 870,
+      "typescript/app.ts": 850,
+      "web/config.json": 128
+    },
+    "llama3": {
+      "ailang/oncall.ail": 695,
+      "python/app.py": 870,
+      "typescript/app.ts": 850,
+      "web/config.json": 128
+    },
+    "qwen3": {
+      "ailang/oncall.ail": 725,
+      "python/app.py": 929,
+      "typescript/app.ts": 885,
+      "web/config.json": 135
+    }
+  }
+}

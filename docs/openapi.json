@@ -1,0 +1,1201 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OnCall Maintenance Ticket API",
+    "version": "0.4.0",
+    "description": "The local API accepts and returns UTF-8 JSON. Request bodies can be up to 16,384 bytes. Send only the fields defined for the operation. Send GET requests without a body. Unknown routes, methods, and IDs under /api return HTTP 404. Timestamps count seconds since the Unix epoch. CORS is disabled."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:{port}",
+      "description": "Local server",
+      "variables": {
+        "port": {
+          "default": "8080",
+          "description": "Port set by the PORT environment variable."
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Session"
+    },
+    {
+      "name": "Configuration"
+    },
+    {
+      "name": "Tickets"
+    }
+  ],
+  "paths": {
+    "/api/login": {
+      "post": {
+        "tags": [
+          "Session"
+        ],
+        "operationId": "login",
+        "summary": "Sign in",
+        "description": "Use the credentials for your local instance. This example uses the demo password.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              },
+              "example": {
+                "user": "admin",
+                "password": "oncall-admin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                },
+                "example": {
+                  "token": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                  "user": "admin"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "tags": [
+          "Session"
+        ],
+        "operationId": "logout",
+        "summary": "Sign out",
+        "description": "Send an empty JSON object. The server revokes the token used for this request.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session ended.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      }
+    },
+    "/api/config": {
+      "get": {
+        "tags": [
+          "Configuration"
+        ],
+        "operationId": "getConfig",
+        "summary": "Get the UI configuration",
+        "description": "Returns the options and limits defined in web/config.json for the Python and TypeScript servers and in screen() for the AILang server.",
+        "responses": {
+          "200": {
+            "description": "OnCall UI configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Config"
+                },
+                "example": {
+                  "name": "OnCall",
+                  "statuses": [
+                    {
+                      "value": "open",
+                      "label": "Open"
+                    },
+                    {
+                      "value": "doing",
+                      "label": "In progress"
+                    },
+                    {
+                      "value": "done",
+                      "label": "Done"
+                    }
+                  ],
+                  "priorities": [
+                    {
+                      "value": "normal",
+                      "label": "Normal"
+                    },
+                    {
+                      "value": "high",
+                      "label": "High"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "key": "title",
+                      "label": "Title",
+                      "max": 100,
+                      "required": true
+                    },
+                    {
+                      "key": "site",
+                      "label": "Site",
+                      "max": 80,
+                      "required": true
+                    },
+                    {
+                      "key": "owner",
+                      "label": "Assignee",
+                      "max": 60,
+                      "required": false
+                    },
+                    {
+                      "key": "description",
+                      "label": "Description",
+                      "max": 1000,
+                      "required": false
+                    }
+                  ],
+                  "urgentMinutes": 60
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      }
+    },
+    "/api/tickets": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "operationId": "listTickets",
+        "summary": "List unarchived tickets",
+        "description": "Returns all tickets that have not been archived, including completed tickets. The UI handles search and filtering.",
+        "responses": {
+          "200": {
+            "description": "All unarchived tickets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": 9,
+                      "title": "Replace light bulb",
+                      "site": "Building B",
+                      "priority": "normal",
+                      "owner": "",
+                      "description": "",
+                      "status": "open",
+                      "created_at": 1735732800,
+                      "updated_at": 1735732800,
+                      "version": 1,
+                      "urgent": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tickets"
+        ],
+        "operationId": "createTicket",
+        "summary": "Create a ticket",
+        "description": "Only admin can create tickets. The server sets status to open and version to 1.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTicket"
+              },
+              "example": {
+                "title": "Replace light bulb",
+                "site": "Building B",
+                "priority": "normal",
+                "owner": "",
+                "description": ""
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ticket created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketResult"
+                },
+                "example": {
+                  "ticket": {
+                    "id": 9,
+                    "title": "Replace light bulb",
+                    "site": "Building B",
+                    "priority": "normal",
+                    "owner": "",
+                    "description": "",
+                    "status": "open",
+                    "created_at": 1735732800,
+                    "updated_at": 1735732800,
+                    "version": 1,
+                    "urgent": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      }
+    },
+    "/api/tickets/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "operationId": "getTicket",
+        "summary": "Get a ticket and its history",
+        "description": "The most recent version appears first in the event list. Once a ticket is archived, its history is also unavailable through the API.",
+        "responses": {
+          "200": {
+            "description": "Ticket and version history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketDetail"
+                },
+                "example": {
+                  "ticket": {
+                    "id": 9,
+                    "title": "Replace light bulb",
+                    "site": "Building B",
+                    "priority": "normal",
+                    "owner": "Lia",
+                    "description": "",
+                    "status": "doing",
+                    "created_at": 1735732800,
+                    "updated_at": 1735732920,
+                    "version": 2,
+                    "urgent": false
+                  },
+                  "history": [
+                    {
+                      "action": "update",
+                      "actor": "admin",
+                      "at": 1735732920,
+                      "version": 2,
+                      "status": "doing",
+                      "title": "Replace light bulb",
+                      "site": "Building B",
+                      "priority": "normal",
+                      "owner": "Lia",
+                      "description": ""
+                    },
+                    {
+                      "action": "create",
+                      "actor": "admin",
+                      "at": 1735732800,
+                      "version": 1,
+                      "status": "open",
+                      "title": "Replace light bulb",
+                      "site": "Building B",
+                      "priority": "normal",
+                      "owner": "",
+                      "description": ""
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Tickets"
+        ],
+        "operationId": "updateTicket",
+        "summary": "Update a ticket",
+        "description": "Only admin can update tickets. The server checks the version, applies the changes, and increments the version by one in a single transaction.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTicket"
+              },
+              "example": {
+                "title": "Replace light bulb",
+                "site": "Building B",
+                "priority": "normal",
+                "owner": "Lia",
+                "description": "",
+                "status": "doing",
+                "version": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ticket updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketResult"
+                },
+                "example": {
+                  "ticket": {
+                    "id": 9,
+                    "title": "Replace light bulb",
+                    "site": "Building B",
+                    "priority": "normal",
+                    "owner": "Lia",
+                    "description": "",
+                    "status": "doing",
+                    "created_at": 1735732800,
+                    "updated_at": 1735732920,
+                    "version": 2,
+                    "urgent": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Tickets"
+        ],
+        "operationId": "archiveTicket",
+        "summary": "Archive a ticket",
+        "description": "Only admin can archive tickets. Send the current version in the JSON request body. The database retains the ticket and its history, but the API no longer returns them.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchiveTicket"
+              },
+              "example": {
+                "version": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ticket archived.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/Internal"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Use the 32-byte token returned by the login endpoint as a hexadecimal string. The server keeps sessions in memory for eight hours. Signing out revokes the token. Both roles can read data. Only admin can modify tickets."
+      }
+    },
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Use a positive decimal integer with no sign or leading zeros. Invalid IDs return HTTP 404.",
+        "schema": {
+          "$ref": "#/components/schemas/Id"
+        },
+        "example": 9
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "Version": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "Versions start at 1. To update or archive a ticket, send the version you last read. An outdated version returns HTTP 409."
+      },
+      "Epoch": {
+        "type": "integer",
+        "format": "int64",
+        "description": "Whole seconds since 1970-01-01T00:00:00Z."
+      },
+      "User": {
+        "type": "string",
+        "enum": [
+          "admin",
+          "viewer"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "description": "Sign in as admin or viewer. Invalid credentials return HTTP 401.",
+        "additionalProperties": false,
+        "required": [
+          "user",
+          "password"
+        ],
+        "properties": {
+          "user": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$"
+          },
+          "password": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$",
+            "format": "password",
+            "writeOnly": true
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "user"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        }
+      },
+      "Empty": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "Ok": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "open",
+          "doing",
+          "done"
+        ]
+      },
+      "Priority": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "high"
+        ]
+      },
+      "Config": {
+        "type": "object",
+        "description": "The required flag indicates whether a field must contain text. The API always requires every form key.",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "statuses",
+          "priorities",
+          "fields",
+          "urgentMinutes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "const": "OnCall"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "label"
+              ],
+              "properties": {
+                "value": {
+                  "$ref": "#/components/schemas/Status"
+                },
+                "label": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000]*$"
+                }
+              }
+            }
+          },
+          "priorities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "label"
+              ],
+              "properties": {
+                "value": {
+                  "$ref": "#/components/schemas/Priority"
+                },
+                "label": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000]*$"
+                }
+              }
+            }
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "label",
+                "max",
+                "required"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "title",
+                    "site",
+                    "owner",
+                    "description"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000]*$"
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "urgentMinutes": {
+            "type": "integer",
+            "const": 60
+          }
+        }
+      },
+      "Title": {
+        "type": "string",
+        "pattern": "^[^\\u0000]*[^\\s\\u0000][^\\u0000]*$",
+        "minLength": 1,
+        "maxLength": 100,
+        "description": "Ticket title."
+      },
+      "Site": {
+        "type": "string",
+        "pattern": "^[^\\u0000]*[^\\s\\u0000][^\\u0000]*$",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "Maintenance site."
+      },
+      "Owner": {
+        "type": "string",
+        "pattern": "^[^\\u0000]*$",
+        "minLength": 0,
+        "maxLength": 60,
+        "description": "Assignee."
+      },
+      "Description": {
+        "type": "string",
+        "pattern": "^[^\\u0000]*$",
+        "minLength": 0,
+        "maxLength": 1000,
+        "description": "Description of the maintenance request."
+      },
+      "CreateTicket": {
+        "type": "object",
+        "description": "The server trims leading and trailing whitespace before counting Unicode code points. Use empty strings for owner and description when there is no value. NUL characters are invalid.",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "site",
+          "priority",
+          "owner",
+          "description"
+        ],
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/Title"
+          },
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Owner"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Description"
+          }
+        }
+      },
+      "UpdateTicket": {
+        "type": "object",
+        "description": "Send all editable fields and the current version. The server trims leading and trailing whitespace before counting Unicode code points. Use empty strings for owner and description when there is no value. NUL characters are invalid.",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "site",
+          "priority",
+          "owner",
+          "description",
+          "status",
+          "version"
+        ],
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/Title"
+          },
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Owner"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "ArchiveTicket": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          }
+        }
+      },
+      "Ticket": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "site",
+          "priority",
+          "owner",
+          "description",
+          "status",
+          "created_at",
+          "updated_at",
+          "version",
+          "urgent"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Title"
+          },
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Owner"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/Epoch"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/Epoch"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "urgent": {
+            "type": "boolean",
+            "description": "An open or in-progress ticket is urgent if it has high priority or is at least 60 minutes old. This flag is always false for completed tickets."
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "description": "Each event records the ticket as it appeared at that version. After archiving, the history is available only in the database.",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "actor",
+          "at",
+          "version",
+          "status",
+          "title",
+          "site",
+          "priority",
+          "owner",
+          "description"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update",
+              "archive"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "demo"
+            ]
+          },
+          "at": {
+            "$ref": "#/components/schemas/Epoch"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Title"
+          },
+          "site": {
+            "$ref": "#/components/schemas/Site"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Owner"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Description"
+          }
+        }
+      },
+      "TicketList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ticket"
+            }
+          }
+        }
+      },
+      "TicketResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticket"
+        ],
+        "properties": {
+          "ticket": {
+            "$ref": "#/components/schemas/Ticket"
+          }
+        }
+      },
+      "TicketDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticket",
+          "history"
+        ],
+        "properties": {
+          "ticket": {
+            "$ref": "#/components/schemas/Ticket"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "description": "Events ordered by version, newest first."
+          }
+        }
+      }
+    },
+    "responses": {
+      "Invalid": {
+        "description": "The JSON is invalid, a key is missing, an extra key is present, or a value violates the schema.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "invalid"
+                }
+              }
+            },
+            "example": {
+              "error": "invalid"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "The credentials are incorrect or the token is missing, invalid, revoked, or expired.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "unauthorized"
+                }
+              }
+            },
+            "example": {
+              "error": "unauthorized"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Only admin can create, update, or archive tickets.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "forbidden"
+                }
+              }
+            },
+            "example": {
+              "error": "forbidden"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The ticket does not exist or has already been archived. The same status applies to unknown IDs, methods, or routes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "not_found"
+                }
+              }
+            },
+            "example": {
+              "error": "not_found"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The submitted version differs from the current version. Fetch the ticket again and review the changes before retrying.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "conflict"
+                }
+              }
+            },
+            "example": {
+              "error": "conflict"
+            }
+          }
+        }
+      },
+      "TooLarge": {
+        "description": "The request body exceeds 16,384 bytes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "too_large"
+                }
+              }
+            },
+            "example": {
+              "error": "too_large"
+            }
+          }
+        }
+      },
+      "Internal": {
+        "description": "An internal server error occurred.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "internal"
+                }
+              }
+            },
+            "example": {
+              "error": "internal"
+            }
+          }
+        }
+      }
+    }
+  }
+}

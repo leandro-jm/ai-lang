@@ -1,0 +1,7 @@
+{"items":[
+ {"id":1,"site":"North gate","minutes":45,"critical":false,"closed":false},
+ {"id":2,"site":"Control room","minutes":12,"critical":true,"closed":false},
+ {"id":3,"site":"Main reception","minutes":85,"critical":false,"closed":false},
+ {"id":4,"site":"Parking lot","minutes":20,"critical":false,"closed":false},
+ {"id":5,"site":"Stockroom","minutes":37,"critical":false,"closed":true}
+]}

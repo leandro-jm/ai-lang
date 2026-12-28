@@ -1,0 +1,16 @@
+name: Question or benchmark discussion
+description: Ask for help or discuss a measurement.
+title: "[Question] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to understand?
+      description: Mention the guide, command or result you are looking at. Leave out private data.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you try?
+      description: For comparisons, include the commit, environment, tokenizer, scope and number of samples.

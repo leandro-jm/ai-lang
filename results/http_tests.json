@@ -1,0 +1,65 @@
+{
+  "ail": {
+    "passed": 15,
+    "total": 15,
+    "cases": {
+      "test_archive": "ok",
+      "test_authentication": "ok",
+      "test_body_limit_and_json": "ok",
+      "test_concurrent_writers": "ok",
+      "test_demo_urgency": "ok",
+      "test_invalid_fields": "ok",
+      "test_lifecycle_history": "ok",
+      "test_login_fields": "ok",
+      "test_not_found": "ok",
+      "test_restart": "ok",
+      "test_static_assets": "ok",
+      "test_transaction_rollback": "ok",
+      "test_unicode_limits_and_trim": "ok",
+      "test_versions": "ok",
+      "test_viewer": "ok"
+    }
+  },
+  "py": {
+    "passed": 15,
+    "total": 15,
+    "cases": {
+      "test_archive": "ok",
+      "test_authentication": "ok",
+      "test_body_limit_and_json": "ok",
+      "test_concurrent_writers": "ok",
+      "test_demo_urgency": "ok",
+      "test_invalid_fields": "ok",
+      "test_lifecycle_history": "ok",
+      "test_login_fields": "ok",
+      "test_not_found": "ok",
+      "test_restart": "ok",
+      "test_static_assets": "ok",
+      "test_transaction_rollback": "ok",
+      "test_unicode_limits_and_trim": "ok",
+      "test_versions": "ok",
+      "test_viewer": "ok"
+    }
+  },
+  "ts": {
+    "passed": 15,
+    "total": 15,
+    "cases": {
+      "test_archive": "ok",
+      "test_authentication": "ok",
+      "test_body_limit_and_json": "ok",
+      "test_concurrent_writers": "ok",
+      "test_demo_urgency": "ok",
+      "test_invalid_fields": "ok",
+      "test_lifecycle_history": "ok",
+      "test_login_fields": "ok",
+      "test_not_found": "ok",
+      "test_restart": "ok",
+      "test_static_assets": "ok",
+      "test_transaction_rollback": "ok",
+      "test_unicode_limits_and_trim": "ok",
+      "test_versions": "ok",
+      "test_viewer": "ok"
+    }
+  }
+}

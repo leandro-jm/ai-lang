@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use AILang or its benchmark data, cite this software and include the exact Git commit."
+type: software
+title: "AILang: A compact programming language for language models"
+authors:
+  - name: "AILang contributors"
+version: "0.4.0"
+repository-code: "https://github.com/leandro-jm/ai-lang"
+license: MIT
+keywords:
+  - programming languages
+  - large language models
+  - tokenization
+  - reproducible benchmarks

@@ -1,0 +1,2 @@
+urgent(x)=x.critical||x.minutes>=60
+main(d)=map(filter(d.items,x,!x.closed),x,{id:x.id,site:x.site,minutes:x.minutes,level:if(urgent(x),"Urgent","Routine")})

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security concern privately
+    url: https://github.com/leandro-jm/ai-lang/security/policy
+    about: Read the reporting instructions before sharing sensitive details.
+  - name: Troubleshooting and support
+    url: https://github.com/leandro-jm/ai-lang/blob/main/SUPPORT.md
+    about: Check setup requirements and common fixes first.

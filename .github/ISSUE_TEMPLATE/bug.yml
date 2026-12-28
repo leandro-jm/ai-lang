@@ -1,0 +1,42 @@
+name: Bug report
+description: Share a minimal example of unexpected behavior.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For potential vulnerabilities, use the [security policy](https://github.com/leandro-jm/ai-lang/security/policy). Remove passwords, tokens, private data and local paths before posting.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Interpreter or CLI
+        - Go host or SQLite
+        - Python or TypeScript
+        - Web UI or browser demo
+        - Benchmark or tokenizer
+        - Documentation or setup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the smallest program, fictional input and exact commands.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior
+      description: Include the diagnostic, HTTP status or incorrect result.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit, operating system and relevant runtime versions
+      placeholder: "Commit or tag, OS and architecture, Go, Node.js, Python, browser"
+    validations:
+      required: true
